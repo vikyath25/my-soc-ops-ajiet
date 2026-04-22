@@ -5,28 +5,28 @@ from app.main import app
 
 
 @pytest.fixture
-def client():
+def client() -> TestClient:
     return TestClient(app)
 
 
 class TestHomePage:
-    def test_home_returns_200(self, client: TestClient):
+    def test_home_returns_200(self, client: TestClient) -> None:
         response = client.get("/")
         assert response.status_code == 200
 
-    def test_home_contains_start_screen(self, client: TestClient):
+    def test_home_contains_start_screen(self, client: TestClient) -> None:
         response = client.get("/")
         assert "Soc Ops" in response.text
         assert "Start Game" in response.text
         assert "How to play" in response.text
 
-    def test_home_sets_session_cookie(self, client: TestClient):
+    def test_home_sets_session_cookie(self, client: TestClient) -> None:
         response = client.get("/")
         assert "session" in response.cookies
 
 
 class TestStartGame:
-    def test_start_returns_game_board(self, client: TestClient):
+    def test_start_returns_game_board(self, client: TestClient) -> None:
         # First visit to get session
         client.get("/")
         response = client.post("/start")
@@ -34,7 +34,7 @@ class TestStartGame:
         assert "FREE SPACE" in response.text
         assert "← Back" in response.text
 
-    def test_board_has_25_squares(self, client: TestClient):
+    def test_board_has_25_squares(self, client: TestClient) -> None:
         client.get("/")
         response = client.post("/start")
         # Count the toggle buttons (squares with hx-post="/toggle/")

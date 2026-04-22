@@ -28,5 +28,24 @@ line-length = 88
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W"]
 
+# Enable unused variable and type hint checks
+extend-select = ["F841", "ANN"]
+
+# Type hinting rules (ANN):
+# ANN001: Missing type annotation for function argument
+# ANN002: Missing type annotation for *args
+# ANN003: Missing type annotation for **kwargs
+# ANN101: Missing type annotation for self in method
+# ANN102: Missing type annotation for cls in classmethod
+# ANN201: Missing return type annotation for public function
+# ANN202: Missing return type annotation for private function
+# ANN204: Missing return type annotation for special method
+# ANN205: Missing return type annotation for staticmethod
+# ANN206: Missing return type annotation for classmethod
+# ANN401: Dynamically typed expressions (Any)
+
+# Unused variable rule (F841):
+# F841: Local variable is assigned to but never used
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
